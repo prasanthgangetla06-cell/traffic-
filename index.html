@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!-- saved from url=(0157)https://www.genspark.ai/api/code_sandbox_light/preview/f127f49c-f0a2-4ce7-aa15-3c67b85a0798/index.html?canvas_history_id=7efcb6dc-ac72-494e-bbc8-90619505098a -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="app_title">Smart Transportation &amp; Emergency System</title>
+    <link href="./bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./all.min.css">
+    <link href="./css2" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect" class="form-select">
+            <option value="en">English</option>
+            <option value="hi">हिंदी</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="bn">বাংলা</option>
+            <option value="or">ଓଡ଼ିଆ</option>
+        </select>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container-fluid main-container">
+        <!-- Header -->
+        <header class="text-center py-4">
+            <h1 class="display-4 text-primary mb-2" data-translate="app_title">Smart Transportation &amp; Emergency System</h1>
+            <p class="lead text-muted" data-translate="app_subtitle">Your one-stop solution for transportation and emergency services</p>
+        </header>
+
+        <!-- Main Access Options -->
+        <div class="row justify-content-center g-4 mt-4">
+            <!-- Public Access -->
+            <div class="col-lg-5 col-md-6">
+                <div class="access-card public-access" onclick="handlePublicAccess()">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 data-translate="public_access">Public Access</h3>
+                    <p data-translate="public_access_desc">Live tracking, ticket booking, and regular transportation services</p>
+                    <button class="btn btn-primary btn-lg" data-translate="enter_public">Enter Public Portal</button>
+                </div>
+            </div>
+
+            <!-- Emergency Access -->
+            <div class="col-lg-5 col-md-6">
+                <div class="access-card emergency-access" onclick="handleEmergencyAccess()">
+                    <div class="card-icon emergency">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <h3 data-translate="emergency_access">Emergency Access</h3>
+                    <p data-translate="emergency_access_desc">Ambulance and fire engine emergency tracking services</p>
+                    <button class="btn btn-danger btn-lg" data-translate="enter_emergency">Emergency Portal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Preview -->
+        <div class="features-section mt-5">
+            <h2 class="text-center mb-4" data-translate="features_title">Features</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="feature-card">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h5 data-translate="live_tracking">Live Tracking</h5>
+                        <p data-translate="live_tracking_desc">Real-time location with traffic updates</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card">
+                        <i class="fas fa-ticket-alt"></i>
+                        <h5 data-translate="ticket_booking">Ticket Booking</h5>
+                        <p data-translate="ticket_booking_desc">Book bus, train, and metro tickets</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h5 data-translate="emergency_services">Emergency Services</h5>
+                        <p data-translate="emergency_services_desc">Ambulance and fire engine tracking</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-card">
+                        <i class="fas fa-comments"></i>
+                        <h5 data-translate="feedback">Feedback System</h5>
+                        <p data-translate="feedback_desc">Share your experience with us</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div class="modal fade" id="authModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="authModalTitle" data-translate="login">Login</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Login Form -->
+                    <form id="loginForm" style="display: block;">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label" data-translate="email">Email</label>
+                            <input type="email" class="form-control" id="loginEmail" required="">
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label" data-translate="password">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required="">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100" data-translate="login">Login</button>
+                        <p class="text-center mt-3">
+                            <span data-translate="no_account">Don't have an account?</span>
+                            <a href="https://www.genspark.ai/api/code_sandbox_light/preview/f127f49c-f0a2-4ce7-aa15-3c67b85a0798/index.html?canvas_history_id=7efcb6dc-ac72-494e-bbc8-90619505098a#" onclick="showSignupForm()" data-translate="signup">Sign Up</a>
+                        </p>
+                    </form>
+
+                    <!-- Signup Form -->
+                    <form id="signupForm" style="display: none;">
+                        <div class="mb-3">
+                            <label for="signupName" class="form-label" data-translate="full_name">Full Name</label>
+                            <input type="text" class="form-control" id="signupName" required="">
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label" data-translate="email">Email</label>
+                            <input type="email" class="form-control" id="signupEmail" required="">
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupPhone" class="form-label" data-translate="phone">Phone</label>
+                            <input type="tel" class="form-control" id="signupPhone" required="">
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupPassword" class="form-label" data-translate="password">Password</label>
+                            <input type="password" class="form-control" id="signupPassword" required="">
+                        </div>
+                        <button type="submit" class="btn btn-success w-100" data-translate="signup">Sign Up</button>
+                        <p class="text-center mt-3">
+                            <span data-translate="have_account">Already have an account?</span>
+                            <a href="https://www.genspark.ai/api/code_sandbox_light/preview/f127f49c-f0a2-4ce7-aa15-3c67b85a0798/index.html?canvas_history_id=7efcb6dc-ac72-494e-bbc8-90619505098a#" onclick="showLoginForm()" data-translate="login">Login</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Login Modal -->
+    <div class="modal fade" id="emergencyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" data-translate="emergency_login">Emergency Access Login</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="emergencyLoginForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="vehicleType" class="form-label" data-translate="vehicle_type">Vehicle Type</label>
+                                <select class="form-select" id="vehicleType" required="">
+                                    <option value="" data-translate="select_vehicle">Select Vehicle Type</option>
+                                    <option value="ambulance" data-translate="ambulance">Ambulance</option>
+                                    <option value="fire_engine" data-translate="fire_engine">Fire Engine</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="vehicleNumber" class="form-label" data-translate="vehicle_number">Vehicle Number</label>
+                                <input type="text" class="form-control" id="vehicleNumber" required="">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3" id="hospitalIdGroup">
+                                <label for="hospitalId" class="form-label" data-translate="hospital_id">Hospital ID</label>
+                                <input type="text" class="form-control" id="hospitalId">
+                            </div>
+                            <div class="col-md-6 mb-3" id="fireStationIdGroup" style="display: none;">
+                                <label for="fireStationId" class="form-label" data-translate="fire_station_id">Fire Station ID</label>
+                                <input type="text" class="form-control" id="fireStationId">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="driverName" class="form-label" data-translate="driver_name">Driver Name</label>
+                                <input type="text" class="form-control" id="driverName" required="">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="driverPhone" class="form-label" data-translate="driver_phone">Driver Phone</label>
+                                <input type="tel" class="form-control" id="driverPhone" required="">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="driverAadhar" class="form-label" data-translate="aadhar_number">Aadhar Number</label>
+                                <input type="text" class="form-control" id="driverAadhar" required="">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i>
+                            <span data-translate="emergency_login_btn">Emergency Login</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./bootstrap.bundle.min.js.download"></script>
+    <script src="./translations.js.download"></script>
+    <script src="./auth.js.download"></script>
+    <script src="./main.js.download"></script>
+<script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;97eaa3847b757eec&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.8.0&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+</body></html>
